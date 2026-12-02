@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿因 · 工程心理学复习搭子</title>
+<meta name="description" content="工程心理学（W1–W10）学习智能体：概念速查、易混辨析、自测纠错，每条回答带出处。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230D2B5C'/><circle cx='50' cy='50' r='22' fill='none' stroke='%23C8A44A' stroke-width='9'/><circle cx='50' cy='50' r='7' fill='%23C8A44A'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 左栏：复习进度 + 知识卡目录（识别优于回忆：不用记住课程有什么，直接点） -->
+  <aside class="side">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>阿因</h1>
+        <p>工程心理学 · 复习搭子</p>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <h2>复习进度</h2>
+      <div class="weeks" id="weeks" role="group" aria-label="按周次提问"></div>
+      <p class="hint" id="progressHint">问过的周次会点亮；点格子直接问那一周。</p>
+    </div>
+
+    <div class="side-block cards-block">
+      <h2>知识卡 W1–W10</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <div class="side-foot">
+      回答由 AI 生成，可能出错，请对照课件核实。<br>
+      课程站点：<a href="https://attention-lab-production.up.railway.app/" target="_blank" rel="noopener">注意实验室</a>
+    </div>
+  </aside>
+
+  <!-- 右栏：对话 -->
+  <main class="main">
+    <div class="topbar">
+      <h2>先问一句，再往下追</h2>
+      <span class="chip" id="verChip" title="当前版本标签，日志按版本分开">v1</span>
+      <span class="spacer"></span>
+      <span class="chip" id="quotaChip" title="每个项目每天 200 次，北京时间 0 点清零">额度 —</span>
+      <button class="btn small" id="resetBtn" title="清空对话，重新开始（进度记录保留）">新对话</button>
+      <a class="btn small" href="eval.html" title="15 道题的测试台，用于 v1/v2 对比">测试台</a>
+    </div>
+
+    <!-- 隐私提示：常驻、可关；提醒来源合规 -->
+    <div class="privacy" id="privacy">
+      <span aria-hidden="true">🔒</span>
+      <span>对话会记录在课程服务器上，用于作业评估。<b>请不要输入姓名、学号、手机号</b>。发现输入框里有这类信息，我会拦下来。</span>
+      <button class="x" id="privacyClose" title="关闭提示" aria-label="关闭隐私提示">✕</button>
+    </div>
+
+    <div class="log" id="log" aria-live="polite">
+      <div class="log-inner" id="logInner"></div>
+    </div>
+
+    <div class="composer">
+      <div class="composer-inner">
+        <div class="guard" id="guard" role="alert"></div>
+        <div class="input-row" id="inputRow">
+          <textarea id="q" rows="1" placeholder="问一个工程心理学的问题，例如：组块到底是什么？（Enter 发送，Shift+Enter 换行）" aria-label="输入问题"></textarea>
+          <button class="send" id="sendBtn" type="button">发送</button>
+        </div>
+        <div class="tips">
+          <span><span class="kbd">Enter</span> 发送</span>
+          <span><span class="kbd">Shift</span>+<span class="kbd">Enter</span> 换行</span>
+          <span id="lenTip">最多 8000 字</span>
+          <span style="margin-left:auto" id="saveTip">进度保存在本机浏览器</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="agent.js"></script>
+<script src="chat.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
